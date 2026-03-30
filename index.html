@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Rutina Semanal 🏋️</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #09090B;
+      --surface: #18181B;
+      --border: #27272A;
+      --text: #E2E8F0;
+      --muted: #64748B;
+      --subtle: #94A3B8;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* HEADER */
+    #header {
+      padding: 24px 20px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s;
+    }
+    #header h1 { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
+    #header p  { color: var(--muted); font-size: 13px; }
+
+    /* TABS */
+    #tabs {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px 20px 0;
+      display: flex;
+      gap: 8px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 4px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      border-color: var(--day-color);
+      background: color-mix(in srgb, var(--day-color) 12%, transparent);
+      color: var(--day-color);
+    }
+
+    /* CONTENT */
+    #content {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 20px 0;
+    }
+
+    .day-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid color-mix(in srgb, var(--day-color) 25%, transparent);
+      background: color-mix(in srgb, var(--day-color) 10%, transparent);
+    }
+    .day-icon { font-size: 28px; }
+    .day-label { font-weight: 800; font-size: 18px; color: var(--day-color); }
+    .day-title { color: var(--subtle); font-size: 14px; }
+
+    .warmup-bar {
+      background: var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      color: #FCD34D;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* EXERCISE CARD */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--tag-color, #475569);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .num-badge {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800;
+      flex-shrink: 0;
+      background: color-mix(in srgb, var(--tag-color, #475569) 20%, transparent);
+      color: var(--tag-color, #475569);
+    }
+    .card-name { font-weight: 700; font-size: 14px; flex: 1; }
+    .badge {
+      background: color-mix(in srgb, var(--tag-color, #475569) 15%, transparent);
+      color: var(--tag-color, #475569);
+      border: 1px solid color-mix(in srgb, var(--tag-color, #475569) 30%, transparent);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; padding-left: 32px; }
+    .chip {
+      background: var(--border);
+      color: var(--subtle);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .card-warmup { padding-left: 32px; color: var(--muted); font-size: 12px; margin-top: 6px; }
+    .card-note   { padding-left: 32px; color: var(--subtle); font-size: 12px; font-style: italic; margin-top: 6px; display: flex; gap: 6px; }
+
+    /* SUPERSET CARD */
+    .superset-card {
+      background: var(--surface);
+      border: 1.5px solid color-mix(in srgb, #8B5CF6 25%, transparent);
+      border-left: 4px solid #8B5CF6;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .superset-header {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .superset-header .badge { --tag-color: #8B5CF6; }
+    .superset-title { font-weight: 700; font-size: 14px; flex: 1; color: var(--text); }
+    .chevron { color: var(--muted); font-size: 14px; transition: transform 0.2s; }
+    .superset-body {
+      border-top: 1px solid var(--border);
+      padding: 0 16px 14px;
+      display: none;
+    }
+    .superset-body.open { display: block; }
+    .superset-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .superset-row:last-of-type { border-bottom: none; }
+    .superset-row span:first-child { color: #CBD5E1; }
+    .superset-sets {
+      color: #8B5CF6;
+      font-weight: 700;
+      background: color-mix(in srgb, #8B5CF6 10%, transparent);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+    .superset-note { color: var(--subtle); font-size: 12px; font-style: italic; margin-top: 8px; display: flex; gap: 6px; }
+  </style>
+</head>
+<body>
+
+<div id="header">
+  <div style="max-width:600px;margin:0 auto">
+    <h1>🏋️ Mi Rutina</h1>
+    <p>Programa de entrenamiento semanal</p>
+  </div>
+</div>
+
+<div id="tabs"></div>
+<div id="content"></div>
+
+<script>
+const days = [
+  {
+    id: "lunes-jueves",
+    label: "LUN / JUE",
+    title: "Pecho · Tríceps · Hombro",
+    color: "#E85D04",
+    icon: "💪",
+    warmup: "Calentar bien antes de comenzar",
+    exercises: [
+      { num:1, name:"Press Inclinado con Barra", type:"Principal", color:"#E85D04",
+        chips:["🔁 3 series pesadas","💥 8–12 reps","⏱️ 4 seg bajada","😮‍💨 2–3 min"],
+        warmup:"🔥 2–3 series de calentamiento previas" },
+      { num:2, name:"Press con Mancuernas", type:"Drop Set", color:"#FF6B35",
+        chips:["🔁 3 series pesadas","💥 8–12 reps","😮‍💨 2–3 min"],
+        note:"ℹ️ Drop inmediato: mismo ejercicio con menos peso, 8–12 reps" },
+      { superset:true, label:"Dual Serie 3 + 4",
+        rows:[
+          { name:"Aperturas en Máquina con Poleas", sets:"3 × 8–12" },
+          { name:"Extensión Tríceps con Cuerda en Polea", sets:"3 × 8–12" }
+        ], note:"ℹ️ Alternar sin descanso entre ambos" },
+      { superset:true, label:"Dual Serie 5 + 6",
+        rows:[
+          { name:"Pecho Bajo en Máquina con Poleas", sets:"3 × 8–12" },
+          { name:"Extensión Tríceps Agarre Supino", sets:"3 × 8–12" }
+        ], note:"ℹ️ Alternar sin descanso entre ambos" },
+      { num:7, name:"Fondos en Máquina Asistida", type:"Aislamiento", color:"#6B7280",
+        chips:["🔁 3 series pesadas","💥 8–12 reps","😮‍💨 2–3 min"] },
+      { superset:true, label:"Dual Serie 8 + 9",
+        rows:[
+          { name:"Laterales con Mancuerna (banco → de pie)", sets:"3 × 8–12 + drop" },
+          { name:"Press Francés", sets:"3 × 8–12" }
+        ], note:"ℹ️ Ejercicio 8: drop inmediato de pie con menos peso" }
+    ]
+  },
+  {
+    id: "martes-viernes",
+    label: "MAR / VIE",
+    title: "Espalda · Bíceps · Trapecio",
+    color: "#1A6EBD",
+    icon: "🏋️",
+    warmup: "Calentar bien antes de comenzar",
+    exercises: [
+      { num:1, name:"Jalón al Pecho Agarre Supino", type:"Principal", color:"#1A6EBD",
+        chips:["🔁 3 series pesadas","💥 8 reps","😮‍💨 1 min"],
+        warmup:"🔥 2–3 series de 15 reps de calentamiento" },
+      { num:2, name:"Remo en Polea", type:"Principal", color:"#1A6EBD",
+        chips:["🔁 3 series pesadas","💥 8 reps","😮‍💨 1 min"],
+        warmup:"🔥 2–3 series de 15 reps de calentamiento" },
+      { num:3, name:"Jalón Unilateral", type:"Aislamiento", color:"#6B7280",
+        chips:["🔁 3 series pesadas","💥 8 reps","😮‍💨 1 min"] },
+      { num:4, name:"Remo con Mancuerna", type:"Aislamiento", color:"#6B7280",
+        chips:["🔁 3 series pesadas","💥 8 reps","😮‍💨 1 min"] },
+      { num:5, name:"Dominadas Asistidas", type:"Compuesto", color:"#1A6EBD",
+        chips:["🔁 3 series pesadas","💥 8 reps","😮‍💨 1 min"] },
+      { num:6, name:"Curl Predicador", type:"Bíceps", color:"#3A9AE0",
+        chips:["🔁 3 series pesadas","💥 8 reps","😮‍💨 1 min"] },
+      { num:7, name:"Curl con Barra Z (recargado en pared)", type:"Bíceps", color:"#3A9AE0",
+        chips:["🔁 3 series pesadas","💥 8 reps","😮‍💨 1 min"] },
+      { num:8, name:"Curl Martillos en Polea", type:"Bíceps", color:"#3A9AE0",
+        chips:["🔁 3 series pesadas","💥 8 reps","😮‍💨 1 min"] },
+      { num:9, name:"Elevación de Trapecio con Mancuernas", type:"Trapecio", color:"#475569",
+        chips:["🔁 3 series pesadas","💥 15 reps","😮‍💨 1 min"] }
+    ]
+  },
+  {
+    id: "miercoles",
+    label: "MIÉ",
+    title: "Pierna · Pantorrilla",
+    color: "#1B8A4C",
+    icon: "🦵",
+    warmup: "Calentar bien antes de comenzar",
+    exercises: [
+      { num:1, name:"Extensiones de Cuádriceps", type:"Principal", color:"#1B8A4C",
+        chips:["🔁 5 series pesadas","💥 8–12 reps","😮‍💨 1 min"],
+        warmup:"🔥 2–3 series de 15 reps de calentamiento" },
+      { num:2, name:"Isquios Sentado", type:"Principal", color:"#1B8A4C",
+        chips:["🔁 5 series pesadas","💥 8–12 reps","😮‍💨 1 min"],
+        warmup:"🔥 2–3 series de 15 reps de calentamiento" },
+      { num:3, name:"Aductores", type:"Aislamiento", color:"#6B7280",
+        chips:["🔁 5 series","💥 8–12 reps","😮‍💨 1 min"],
+        warmup:"🔥 1 serie de 20 reps de calentamiento" },
+      { num:4, name:"Isquios Acostado", type:"Aislamiento", color:"#6B7280",
+        chips:["🔁 5 series","💥 8–12 reps","😮‍💨 1 min"] },
+      { num:5, name:"Sentadillas con Peso + Explosivas", type:"Potencia", color:"#2DB866",
+        chips:["🔁 5 series","💥 12 reps con peso + 15 explosivas","😮‍💨 2 min"],
+        warmup:"🔥 1 serie de 20 reps de calentamiento",
+        note:"ℹ️ Completar las 12 reps con peso y continuar inmediatamente con 15 explosivas sin carga" },
+      { num:6, name:"Saltos Laterales", type:"Potencia", color:"#2DB866",
+        chips:["🔁 5 series","💥 20 reps","😮‍💨 2 min"] },
+      { num:7, name:"Trineo", type:"Cardio / Fuerza", color:"#0F766E",
+        chips:["🔁 5 vueltas","😮‍💨 2–3 min"] },
+      { num:8, name:"Costurera", type:"Aislamiento", color:"#6B7280",
+        chips:["🔁 5 series","💥 20 reps","😮‍💨 1 min"] }
+    ]
+  }
+];
+
+let activeDay = 0;
+
+function renderTabs() {
+  const container = document.getElementById('tabs');
+  container.innerHTML = days.map((d, i) => `
+    <button class="tab-btn ${i === activeDay ? 'active' : ''}"
+      style="--day-color:${d.color}"
+      onclick="switchDay(${i})">${d.label}</button>
+  `).join('');
+}
+
+function renderContent() {
+  const d = days[activeDay];
+  document.getElementById('header').style.background =
+    `linear-gradient(135deg, ${d.color}20 0%, #09090B 60%)`;
+
+  const exercises = d.exercises.map(ex => {
+    if (ex.superset) {
+      const rows = ex.rows.map(r => `
+        <div class="superset-row">
+          <span>${r.name}</span>
+          <span class="superset-sets">${r.sets}</span>
+        </div>`).join('');
+      return `
+        <div class="superset-card">
+          <div class="superset-header" onclick="toggleSuperset(this)">
+            <span class="badge" style="--tag-color:#8B5CF6">Dual Serie</span>
+            <span class="superset-title">${ex.label}</span>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="superset-body">
+            ${rows}
+            ${ex.note ? `<div class="superset-note">${ex.note}</div>` : ''}
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="card" style="--tag-color:${ex.color}">
+        <div class="card-top">
+          <div class="num-badge">${ex.num}</div>
+          <span class="card-name">${ex.name}</span>
+          <span class="badge">${ex.type}</span>
+        </div>
+        <div class="chips">${ex.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
+        ${ex.warmup ? `<div class="card-warmup">${ex.warmup}</div>` : ''}
+        ${ex.note   ? `<div class="card-note">${ex.note}</div>` : ''}
+      </div>`;
+  }).join('');
+
+  document.getElementById('content').innerHTML = `
+    <div class="day-header" style="--day-color:${d.color}">
+      <span class="day-icon">${d.icon}</span>
+      <div>
+        <div class="day-label">${d.label}</div>
+        <div class="day-title">${d.title}</div>
+      </div>
+    </div>
+    <div class="warmup-bar">🔥 <strong>${d.warmup}</strong></div>
+    ${exercises}
+  `;
+}
+
+function switchDay(i) {
+  activeDay = i;
+  renderTabs();
+  renderContent();
+}
+
+function toggleSuperset(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  body.classList.toggle('open');
+  chevron.textContent = body.classList.contains('open') ? '▲' : '▼';
+}
+
+renderTabs();
+renderContent();
+</script>
+</body>
+</html>
